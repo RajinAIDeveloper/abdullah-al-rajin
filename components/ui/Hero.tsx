@@ -214,12 +214,12 @@ export default function Hero() {
         <section className="relative min-h-[75vh] flex items-center justify-center pt-4 pb-12 overflow-hidden" id="home">
             {/* Background Grid - Tinted for better integration */}
             <div className="absolute inset-0 z-0 pointer-events-none">
-                <GridPattern width={44} height={44} className="text-blue-500/5 dark:text-blue-400/5 opacity-60" />
+                {/* <GridPattern width={44} height={44} className="text-blue-500/5 dark:text-blue-400/5 opacity-60" /> */}
             </div>
 
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                
                 <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
-
                     {/* Left side: Premium Text Content with Glass Wrapper */}
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
@@ -303,29 +303,7 @@ export default function Hero() {
                             </div>
                         </div>
 
-                        {/* Streamlined "Trusted By" Section */}
-                        <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 text-gray-600 dark:text-gray-400 font-medium">
-                            <span className="text-[10px] md:text-xs whitespace-nowrap font-black uppercase tracking-widest text-gray-400">Trusted by:</span>
-                            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2">
-                                {/* Google */}
-                                <div className="flex items-center gap-[1px] text-[10px] md:text-xs font-black tracking-tighter hover:scale-110 transition-transform duration-300 cursor-default">
-                                    <span className="text-[#4285F4]">G</span>
-                                    <span className="text-[#EA4335]">o</span>
-                                    <span className="text-[#FBBC05]">o</span>
-                                    <span className="text-[#4285F4]">g</span>
-                                    <span className="text-[#34A853]">l</span>
-                                    <span className="text-[#EA4335]">e</span>
-                                </div>
-
-                                <span className="text-[10px] md:text-xs font-black tracking-tighter text-[#0668E1] hover:scale-110 transition-transform duration-300 cursor-default">META</span>
-                                <span className="text-[10px] md:text-xs font-black tracking-tighter text-[#052FAD] hover:scale-110 transition-transform duration-300 cursor-default">IBM</span>
-                                <span className="text-[10px] md:text-xs font-black tracking-tighter text-[#FF9900] hover:scale-110 transition-transform duration-300 cursor-default">AWS</span>
-                                <span className="text-[10px] md:text-xs font-black tracking-tighter text-[#01B26E] hover:scale-110 transition-transform duration-300 cursor-default">DATACAMP</span>
-                                <span className="text-[10px] md:text-xs font-black tracking-tighter text-[#005696] hover:scale-110 transition-transform duration-300 cursor-default">ISACA</span>
-                                <span className="text-[10px] md:text-xs font-black tracking-tighter text-[#0077D5] hover:scale-110 transition-transform duration-300 cursor-default">INTUIT</span>
-                                {/* <span className="text-[10px] md:text-xs font-black tracking-tight text-[#009245] hover:scale-110 transition-transform duration-300 cursor-default">TALLY</span> */}
-                            </div>
-                        </div>
+                        
                     </motion.div>
 
                     {/* Right side: Interactive Visual Card */}
@@ -368,7 +346,7 @@ export default function Hero() {
                                     className="absolute top-8 -right-8 glass px-4 py-2 rounded-2xl shadow-xl border border-white/20 dark:border-white/10 flex items-center gap-2 z-20 group-hover:-translate-x-4 transition-transform duration-500"
                                 >
                                     <div className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
-                                    <span className="text-[10px] font-black text-gray-900 dark:text-white uppercase tracking-wider">Meta Certified</span>
+                                    <span className="text-[10px] font-black text-gray-900 dark:text-white uppercase tracking-wider">Auditor</span>
                                 </motion.div>
 
                                 <motion.div
@@ -389,8 +367,44 @@ export default function Hero() {
                             </div>
                         </div>
                     </motion.div>
-
                 </div>
+
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.5 }}
+                    className="w-full border-t border-gray-200/50 dark:border-gray-700/40 pt-8 pb-12"
+                    >
+
+                        <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 text-gray-600 dark:text-gray-400 font-medium">
+                            <span className="text-[20px] md:text-xs whitespace-nowrap font-black uppercase tracking-widest text-gray-400">Trusted by:</span>
+                            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2">
+                                {/* Google */}
+                                <div className="flex items-center gap-[1px] text-[20px] font-black tracking-tighter hover:scale-110 transition-transform duration-300 cursor-default">
+                                    <span className="text-[#4285F4]">G</span>
+                                    <span className="text-[#EA4335]">o</span>
+                                    <span className="text-[#FBBC05]">o</span>
+                                    <span className="text-[#4285F4]">g</span>
+                                    <span className="text-[#34A853]">l</span>
+                                    <span className="text-[#EA4335]">e</span>
+                                </div>
+
+                                <span className="text-[20px] md:text-sm font-black tracking-tighter text-[#0668E1] hover:scale-110 transition-transform duration-300 cursor-default">META</span>
+                                <span className="text-[20px] md:text-sm font-black tracking-tighter text-[#052FAD] hover:scale-110 transition-transform duration-300 cursor-default">IBM</span>
+                                <span className="text-[20px] md:text-sm font-black tracking-tighter text-[#FF9900] hover:scale-110 transition-transform duration-300 cursor-default">AWS</span>
+                                <span className="text-[20px] md:text-sm font-black tracking-tighter text-[#01B26E] hover:scale-110 transition-transform duration-300 cursor-default">DATACAMP</span>
+                                <span className="text-[20px] md:text-sm font-black tracking-tighter text-[#005696] hover:scale-110 transition-transform duration-300 cursor-default">ISACA</span>
+                                <span className="text-[20px] md:text-sm font-black tracking-tighter text-[#0077D5] hover:scale-110 transition-transform duration-300 cursor-default">INTUIT</span>
+                                <span className="text-[20px] md:text-sm font-black tracking-tight text-[#009245] hover:scale-110 transition-transform duration-300 cursor-default">TALLY</span>
+                                <span className="text-[20px] md:text-sm font-black tracking-tight text-[#Ff6347] hover:scale-110 transition-transform duration-300 cursor-default">ADP</span>
+                            </div>
+                        </div>
+
+
+        </motion.div>
+
+                {/* Streamlined "Trusted By" Section */}
+                        
             </div>
         </section>
     )
