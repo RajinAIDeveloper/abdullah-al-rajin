@@ -347,7 +347,7 @@ export default function Hero() {
 
                                 <div className="relative w-full h-full rounded-[2rem] overflow-hidden border-2 border-white/30 dark:border-white/10 shadow-inner">
                                     <Image
-                                        src={hero.image_url || "/rajin-v2.jpg"}
+                                        src={hero.image_url || "/image2.png"}
                                         alt="Abdullah Al Rajin"
                                         fill
                                         className="object-cover transform group-hover:scale-105 transition-transform duration-700"
