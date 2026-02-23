@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --primary: #3f127d;
+  --primary-hover: #1d4ed8;
+  --primary-soft: rgba(37, 99, 235, 0.12);
+  --secondary: #22c55e;
+  --secondary-soft: rgba(34, 197, 94, 0.12);
+  --success: #22c55e;
+  --mesh-1: rgba(37, 99, 235, 0.1);
+  --mesh-2: rgba(34, 197, 94, 0.1);
+  --mesh-3: rgba(6, 182, 212, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --primary: #5982e3;
+  --primary-hover: #3b76f6;
+  --primary-soft: rgba(96, 165, 250, 0.18);
+  --secondary: #4ade80;
+  --secondary-soft: rgba(74, 222, 128, 0.18);
+  --success: #4ade80;
+  --mesh-1: rgba(96, 165, 250, 0.08);
+  --mesh-2: rgba(74, 222, 128, 0.08);
+  --mesh-3: rgba(34, 211, 238, 0.08);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ========= Background Animation ========= */
+
+/* Floating Orbs */
+@keyframes float-slow {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(60px, 80px) scale(1.15);
+  }
+}
+
+@keyframes float-medium {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-50px, 60px) scale(1.1);
+  }
+}
+
+@keyframes float-fast {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(40px, -50px) scale(1.05);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 20s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 15s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float-fast 10s ease-in-out infinite;
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  opacity: 0;
+  animation: twinkle ease-in-out infinite;
+}
+
+.dark .star {
+  background: rgba(200, 220, 255, 0.8);
+}
+
+:root .star {
+  background: rgba(100, 130, 200, 0.5);
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Shooting Stars */
+.shooting-star {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.8), transparent);
+  border-radius: 999px;
+  opacity: 0;
+  animation: shoot 8s ease-in-out infinite;
+  transform: rotate(-35deg);
+}
+
+.dark .shooting-star {
+  background: linear-gradient(90deg, rgba(147, 197, 253, 0.9), transparent);
+}
+
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0) rotate(-35deg) scale(0.5);
+  }
+
+  5% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) rotate(-35deg) scale(1);
+  }
+
+  15% {
+    opacity: 0;
+    transform: translateX(-400px) translateY(280px) rotate(-35deg) scale(0.8);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Texture overlay */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+}
+
+.dark .bg-grain {
+  opacity: 0.04;
+}
+
+/* Blob animation for hero */
+@keyframes blob {
+
+  0%,
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+}
+
+.animate-blob {
+  animation: blob 8s ease-in-out infinite;
+}
+
+/* Shimmer sweep for card hover effects */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+
+  100% {
+    transform: translateX(200%) skewX(-12deg);
+  }
+}
+
+/* Smooth scroll for anchor links */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* Dark mode selection color */
+::selection {
+  background: var(--primary);
+  color: white;
+}
