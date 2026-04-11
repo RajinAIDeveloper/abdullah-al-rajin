@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Download, ChevronDown, FileText } from 'lucide-react'
+import { ArrowRight, Award, Download, ChevronDown, FileText, FolderOpen } from 'lucide-react'
 import { useLanguage } from '../LanguageProvider'
 import { PERSONAL_INFO } from '@/lib/portfolio-content'
 
@@ -245,10 +245,11 @@ export default function Hero() {
                             >
                                 <Link
                                     href="/projects"
-                                    className="relative group flex items-center justify-center gap-2 px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-2xl font-bold shadow-2xl overflow-hidden"
+                                    className="relative group flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-2xl font-bold shadow-2xl shadow-blue-500/25 overflow-hidden"
                                 >
-                                    <div className="absolute inset-0 bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                    <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                                     <span className="relative z-10 flex items-center gap-2">
+                                        <FolderOpen className="w-5 h-5" />
                                         {t('hero.cta.primary') || "View Projects"}
                                         <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                     </span>
@@ -261,9 +262,9 @@ export default function Hero() {
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.98 }}
                                     onClick={() => setShowFormats(!showFormats)}
-                                    className="w-full sm:w-auto px-8 py-4 bg-white/50 dark:bg-gray-800/50 backdrop-blur-xl border border-gray-200/50 dark:border-gray-700/50 text-gray-900 dark:text-white rounded-2xl font-bold shadow-lg flex items-center justify-center gap-3 transition-all"
+                                    className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-500 to-green-600 text-white rounded-2xl font-bold shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-3 transition-all"
                                 >
-                                    <Download className="w-5 h-5 text-[var(--primary)]" />
+                                    <Download className="w-5 h-5 text-white" />
                                     {t('hero.download') || "Download Resume"}
                                     <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showFormats ? 'rotate-180' : ''}`} />
                                 </motion.button>
@@ -275,6 +276,20 @@ export default function Hero() {
                                     onDownload={handleDownload}
                                 />
                             </div>
+
+                            <motion.div
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.98 }}
+                                className="w-full sm:w-auto"
+                            >
+                                <Link
+                                    href="/certifications"
+                                    className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white rounded-2xl font-bold shadow-xl shadow-fuchsia-500/25 flex items-center justify-center gap-3 transition-all"
+                                >
+                                    <Award className="w-5 h-5" />
+                                    Certifications
+                                </Link>
+                            </motion.div>
                         </div>
                     </motion.div>
 
