@@ -3,9 +3,11 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Github, Globe, Linkedin, Mail } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 import { SOCIAL_LINKS } from '@/lib/portfolio-content'
 
 export default function StickySocials() {
+    const pathname = usePathname()
     const iconMap = {
         linkedin: Linkedin,
         github: Github,
@@ -26,6 +28,8 @@ export default function StickySocials() {
                         : "#ea4335",
         text: "text-white",
     }))
+
+    if (pathname === '/projects') return null
 
     return (
         <div className="fixed right-6 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col gap-4">

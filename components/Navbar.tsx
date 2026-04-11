@@ -5,12 +5,14 @@ import Link from 'next/link'
 import { Menu, X, Globe, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { motion, AnimatePresence } from 'framer-motion'
+import { usePathname } from 'next/navigation'
 import { useLanguage } from './LanguageProvider'
 import { PERSONAL_INFO } from '@/lib/portfolio-content'
 
 const NAV_SECTIONS = ['home', 'skills', 'products', 'services', 'contact']
 
 export default function Navbar() {
+    const pathname = usePathname()
     const [isOpen, setIsOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
     const [activeSection, setActiveSection] = useState('home')
@@ -48,7 +50,7 @@ export default function Navbar() {
         return () => window.removeEventListener('scroll', updateActiveSection)
     }, [updateActiveSection])
 
-    if (!mounted) return null
+    if (!mounted || pathname === '/projects') return null
 
     const navLinks = [
         { name: t('nav.home'), href: '#home', section: 'home' },

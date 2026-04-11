@@ -109,7 +109,7 @@ export const FALLBACK_PROJECTS: StaticProject[] = [
     techStack: ["React", "TypeScript", "AI Features", "UI/UX"],
     outcome:
       "Demonstrates the ability to pair AI-assisted workflows with responsive, user-centered delivery.",
-    imageUrl: "/image.png",
+    imageUrl: "/career.png",
     demoUrl: "https://ai-career-development.vercel.app/",
     githubUrl: "https://github.com/RajinAIDeveloper/AI-Career-Development",
     isFeatured: false,
@@ -121,7 +121,8 @@ export const FALLBACK_PROJECTS: StaticProject[] = [
     techStack: ["React", "TypeScript", "Component Architecture"],
     outcome:
       "Improved maintainability, reliability, and long-term scalability through strict typing and clear structure.",
-    imageUrl: "/image1.png",
+    imageUrl: "/ever.png",
+    demoUrl: "https://everlace.vercel.app/",
     githubUrl: "https://github.com/RajinAIDeveloper/everlace",
     isFeatured: false,
   },
@@ -130,7 +131,7 @@ export const FALLBACK_PROJECTS: StaticProject[] = [
     description:
       "AI-based document processing tool focused on extracting value from files and streamlining document-driven workflows.",
     techStack: ["AI", "Document Processing", "Automation"],
-    imageUrl: "/image2.png",
+    imageUrl: "/genius.png",
     githubUrl: "https://github.com/RajinAIDeveloper/pdf-genius-ai",
     isFeatured: false,
   },
@@ -172,6 +173,109 @@ export const FRONTEND_SHOWCASE_PROJECTS: StaticProject[] = [
     imageUrl: "/islamic.png",
     demoUrl: "https://islamic-ai-zeta.vercel.app/",
     githubUrl: "https://github.com/RajinAIDeveloper/islamic_ai",
+    isFeatured: true,
+  },
+];
+
+export const FULLSTACK_SHOWCASE_PROJECTS: StaticProject[] = [
+  {
+    title: "QB AI",
+    client: "Full-Stack AI Product",
+    description:
+      "Production-grade full-stack AI financial platform built with TypeScript, Next.js, React, Prisma, and PostgreSQL, combining RAG, AI agents, collaboration, receipt parsing, budgets, assets, liabilities, and financial statements.",
+    techStack: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Prisma",
+      "PostgreSQL",
+      "LangGraph",
+      "Clerk",
+      "Gemini AI",
+    ],
+    outcome:
+      "Delivered a modern AI finance platform with real-time workflows, collaboration, and production-ready product engineering.",
+    imageUrl: "/qb-image.jpg",
+    demoUrl: "https://qb-ai.vercel.app/",
+    isFeatured: true,
+  },
+  {
+    title: "Cash Incentive Solutions",
+    client: "Full-Stack FinTech Product",
+    description:
+      "AI automation-based fintech platform built for Hoda Vasi Chowdhury & Co to streamline cash incentive workflows with validation, real-time calculations, reporting, and certificate generation.",
+    techStack: [
+      "Python",
+      "Django",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "MySQL",
+      "AI Automation",
+    ],
+    outcome:
+      "Built and maintained a long-running production platform with measurable business impact and continuous improvement.",
+    imageUrl: "/images/products/cash-incentive.png",
+    demoUrl: "https://cashincentivesolutions.com/",
+    isFeatured: true,
+  },
+];
+
+export const AI_ML_SHOWCASE_PROJECTS: StaticProject[] = [
+  {
+    title: "AI Career Development",
+    client: "Machine Learning & AI Project",
+    description:
+      "Frontend-focused AI web application built with clean UI/UX and interactive workflows, with a strong focus on user experience, responsiveness, and structured frontend architecture.",
+    techStack: ["React", "TypeScript", "AI Features", "UI/UX"],
+    outcome:
+      "Demonstrates the ability to combine AI features with polished frontend delivery.",
+    imageUrl: "/career.png",
+    demoUrl: "https://ai-career-development.vercel.app/",
+    githubUrl: "https://github.com/RajinAIDeveloper/AI-Career-Development",
+    isFeatured: true,
+  },
+  {
+    title: "PDF Genius AI",
+    client: "Machine Learning & AI Project",
+    description:
+      "AI-based document processing tool focused on extracting value from uploaded files and supporting practical document-driven workflows.",
+    techStack: ["AI", "Document Processing", "Automation"],
+    outcome:
+      "Demonstrates applied AI work in intelligent document processing and structured automation.",
+    imageUrl: "/genius.png",
+    githubUrl: "https://github.com/RajinAIDeveloper/pdf-genius-ai",
+    isFeatured: true,
+  },
+];
+
+export const LMS_SHOWCASE_PROJECTS: StaticProject[] = [
+  {
+    title: "Pharmacy Prep",
+    client: "Learning Management System",
+    description:
+      "User-focused learning platform designed and deployed to support structured educational workflows and accessible learning experiences.",
+    techStack: ["Learning Platform", "UI/UX", "Responsive Design"],
+    outcome:
+      "Demonstrates the ability to deliver a clean, user-centered platform for learning and content access.",
+    imageUrl: "/pharmacy.png",
+    demoUrl: "https://pharmacy-prep.vercel.app/",
+    isFeatured: true,
+  },
+];
+
+export const OTHER_SHOWCASE_PROJECTS: StaticProject[] = [
+  {
+    title: "Everlace",
+    client: "Other Project",
+    description:
+      "Modern web application built using React and full TypeScript implementation with strong typing, clean structure, and scalable frontend architecture.",
+    techStack: ["React", "TypeScript", "Frontend Architecture"],
+    outcome:
+      "Improved maintainability, scalability, and reliability through strong typing and structured application logic.",
+    imageUrl: "/ever.png",
+    demoUrl: "https://everlace.vercel.app/",
+    githubUrl: "https://github.com/RajinAIDeveloper/everlace",
     isFeatured: true,
   },
 ];
