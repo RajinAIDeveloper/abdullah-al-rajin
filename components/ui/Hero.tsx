@@ -1,11 +1,10 @@
 "use client"
 
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import React from 'react'
+import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Award, Download, ChevronDown, FileText, FolderOpen } from 'lucide-react'
+import { ArrowRight, Award, Download, FolderOpen } from 'lucide-react'
 import { useLanguage } from '../LanguageProvider'
 import { PERSONAL_INFO } from '@/lib/portfolio-content'
 
@@ -50,146 +49,8 @@ const TypingText = ({ text }: { text: string }) => {
     )
 }
 
-const resumeFormats = [
-    {
-        id: "pdf",
-        name: "PDF Resume",
-        description: "Best for hiring teams and applications",
-        icon: FileText,
-        color: "from-red-500 to-rose-600",
-        href: PERSONAL_INFO.resumePdf,
-    },
-    {
-        id: "docx",
-        name: "DOCX Resume",
-        description: "Editable Microsoft Word version",
-        icon: Download,
-        color: "from-blue-500 to-cyan-500",
-        href: PERSONAL_INFO.resumeDocx,
-    },
-]
-
-function FormatDropdown({
-    show,
-    anchorRef,
-    onClose,
-    onDownload,
-}: {
-    show: boolean
-    anchorRef: React.RefObject<HTMLButtonElement | null>
-    onClose: () => void
-    onDownload: (id: string) => void
-}) {
-    const panelRef = useRef<HTMLDivElement>(null)
-    const [pos, setPos] = useState({ top: 0, left: 0, width: 0 })
-
-    const reposition = useCallback(() => {
-        if (!anchorRef.current) return
-        const r = anchorRef.current.getBoundingClientRect()
-        setPos({
-            top: r.bottom + window.scrollY + 12,
-            left: r.left + window.scrollX,
-            width: Math.max(r.width, 288),
-        })
-    }, [anchorRef])
-
-    useEffect(() => {
-        if (!show) return
-        reposition()
-        window.addEventListener("scroll", reposition, true)
-        window.addEventListener("resize", reposition)
-        return () => {
-            window.removeEventListener("scroll", reposition, true)
-            window.removeEventListener("resize", reposition)
-        }
-    }, [show, reposition])
-
-    useEffect(() => {
-        if (!show) return
-        const handle = (e: MouseEvent) => {
-            if (
-                panelRef.current && !panelRef.current.contains(e.target as Node) &&
-                anchorRef.current && !anchorRef.current.contains(e.target as Node)
-            ) {
-                onClose()
-            }
-        }
-        document.addEventListener("mousedown", handle)
-        return () => document.removeEventListener("mousedown", handle)
-    }, [show, onClose, anchorRef])
-
-    if (typeof window === "undefined") return null
-
-    return createPortal(
-        <AnimatePresence>
-            {show && (
-                <motion.div
-                    ref={panelRef}
-                    initial={{ opacity: 0, y: -8, scale: 0.96, filter: "blur(6px)" }}
-                    animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -8, scale: 0.96, filter: "blur(6px)" }}
-                    transition={{ type: "spring" as const, duration: 0.4, bounce: 0.15 }}
-                    className="bg-white/85 dark:bg-gray-900/85 backdrop-blur-2xl rounded-2xl border border-white/30 dark:border-gray-700/50 shadow-2xl shadow-black/15 dark:shadow-black/50 overflow-hidden ring-1 ring-black/5"
-                    style={{
-                        position: "absolute",
-                        top: pos.top,
-                        left: pos.left,
-                        width: pos.width,
-                        zIndex: 9999,
-                    }}
-                >
-                    <div className="p-3 border-b border-gray-100/60 dark:border-gray-700/50 bg-gray-50/60 dark:bg-gray-800/60">
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 px-2 flex items-center gap-1.5">
-                            <FileText className="w-3 h-3 text-blue-500" /> Select Resume File
-                        </p>
-                    </div>
-
-                    <div className="p-2 space-y-0.5">
-                        {resumeFormats.map((format, i) => (
-                            <motion.button
-                                key={format.id}
-                                initial={{ opacity: 0, x: -12 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: i * 0.06 + 0.08, type: "spring" as const, stiffness: 300, damping: 24 }}
-                                onClick={() => onDownload(format.id)}
-                                className="w-full flex items-center gap-3 px-3 py-3 rounded-xl hover:bg-white dark:hover:bg-gray-800 transition-all duration-200 group text-left border border-transparent hover:border-gray-100 dark:hover:border-gray-700 hover:shadow-sm"
-                            >
-                                <div className={`p-2.5 rounded-xl bg-gradient-to-br ${format.color} text-white shadow-md group-hover:scale-110 group-hover:shadow-lg transition-all duration-300`}>
-                                    <format.icon className="w-4 h-4" />
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                    <p className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
-                                        {format.name}
-                                    </p>
-                                    <p className="text-[11px] font-medium text-gray-500 dark:text-gray-400 truncate opacity-70 group-hover:opacity-100 transition-opacity">
-                                        {format.description}
-                                    </p>
-                                </div>
-                                <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 translate-x-1 group-hover:translate-x-0">
-                                    <Download className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                                </div>
-                            </motion.button>
-                        ))}
-                    </div>
-                </motion.div>
-            )}
-        </AnimatePresence>,
-        document.body
-    )
-}
-
 export default function Hero() {
     const { t } = useLanguage()
-    const [showFormats, setShowFormats] = useState(false)
-    const btnRef = useRef<HTMLButtonElement>(null)
-
-    const handleDownload = useCallback((formatId: string) => {
-        const selectedFormat = resumeFormats.find((format) => format.id === formatId)
-        if (selectedFormat) {
-            window.open(selectedFormat.href, '_blank')
-        }
-        setShowFormats(false)
-    }, [])
 
     return (
         <section className="relative min-h-[75vh] flex items-center justify-center pt-4 pb-12 overflow-hidden" id="home">
@@ -256,26 +117,20 @@ export default function Hero() {
                                 </Link>
                             </motion.div>
 
-                            <div className="relative w-full sm:w-auto">
-                                <motion.button
-                                    ref={btnRef}
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.98 }}
-                                    onClick={() => setShowFormats(!showFormats)}
+                            <motion.div
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.98 }}
+                                className="w-full sm:w-auto"
+                            >
+                                <Link
+                                    href={PERSONAL_INFO.resumePdf}
+                                    target="_blank"
                                     className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-emerald-500 to-green-600 text-white rounded-2xl font-bold shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-3 transition-all"
                                 >
                                     <Download className="w-5 h-5 text-white" />
                                     {t('hero.download') || "Download Resume"}
-                                    <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showFormats ? 'rotate-180' : ''}`} />
-                                </motion.button>
-
-                                <FormatDropdown
-                                    show={showFormats}
-                                    anchorRef={btnRef}
-                                    onClose={() => setShowFormats(false)}
-                                    onDownload={handleDownload}
-                                />
-                            </div>
+                                </Link>
+                            </motion.div>
 
                             <motion.div
                                 whileHover={{ scale: 1.05 }}
