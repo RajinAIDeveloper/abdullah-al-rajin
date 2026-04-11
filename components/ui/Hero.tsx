@@ -215,7 +215,9 @@ export default function Hero() {
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--primary)] opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--primary)]"></span>
                             </span>
-                            
+                            <span className="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-widest">
+                                {t('hero.badge') || "Open to React, Frontend & AI Roles"}
+                            </span>
                         </motion.div>
 
                         <h1 className="text-2xl md:text-2xl lg:text-2xl font-black tracking-tight text-gray-900 dark:text-white mb-6 leading-[1.15]">
