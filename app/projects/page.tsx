@@ -10,7 +10,8 @@ import {
     LMS_SHOWCASE_PROJECTS,
     OTHER_SHOWCASE_PROJECTS,
 } from '@/lib/portfolio-content';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Sparkles } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 type Category = 'all' | 'frontend' | 'fullstack' | 'aiml' | 'lms' | 'other';
 
@@ -130,50 +131,102 @@ export default function ProjectsPage() {
     ];
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto">
-                <div className="mb-10">
+        <div className="relative min-h-screen overflow-hidden bg-gray-50 dark:bg-gray-900 py-12 px-4 sm:px-6 lg:px-8">
+            <div className="pointer-events-none absolute inset-0">
+                <div className="absolute left-[-8%] top-20 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
+                <div className="absolute right-[-6%] top-40 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl" />
+                <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-purple-500/10 blur-3xl" />
+                <motion.div
+                    className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/40 to-transparent"
+                    animate={{ opacity: [0.2, 0.8, 0.2], scaleX: [0.7, 1, 0.7] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                />
+            </div>
+
+            <div className="relative z-10 max-w-7xl mx-auto">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="mb-10"
+                >
                     <Link
                         href="/"
-                        className="inline-flex items-center gap-2 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl border border-gray-200 dark:border-gray-700 px-5 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-sm hover:text-[var(--primary)] hover:border-[var(--primary)] transition-all"
+                        className="inline-flex items-center gap-2 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl border border-gray-200/80 dark:border-gray-700 px-5 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-200 shadow-sm hover:text-[var(--primary)] hover:border-[var(--primary)] transition-all"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         Back to Dashboard
                     </Link>
-                </div>
+                </motion.div>
 
-                <div className="text-center mb-10">
-                    <h1 className="text-4xl font-extrabold text-gray-900 dark:text-white sm:text-5xl">
-                        {categoryMeta[category].title}
+                <motion.div
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.05 }}
+                    className="text-center mb-10"
+                >
+                    <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200/70 dark:border-blue-800/60 bg-white/70 dark:bg-gray-800/60 px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-blue-700 dark:text-blue-300 backdrop-blur-xl">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        Project Showcase
+                    </div>
+                    <h1 className="text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-5xl md:text-6xl">
+                        <span className="bg-gradient-to-r from-gray-900 via-blue-700 to-indigo-700 dark:from-white dark:via-blue-300 dark:to-cyan-300 bg-clip-text text-transparent">
+                            {categoryMeta[category].title}
+                        </span>
                     </h1>
-                    <p className="mt-4 text-xl text-gray-600 dark:text-gray-300">
+                    <p className="mt-4 mx-auto max-w-3xl text-lg md:text-xl text-gray-600 dark:text-gray-300">
                         {categoryMeta[category].subtitle}
                     </p>
-                </div>
+                </motion.div>
 
-                <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-                    {filters.map((filter) => {
-                        const isActive = category === filter.id;
-                        return (
-                            <button
-                                key={filter.id}
-                                onClick={() => setCategory(filter.id)}
-                                className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${isActive
-                                    ? 'bg-[var(--primary)] text-white shadow-lg shadow-blue-500/20'
-                                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-[var(--primary)] hover:text-[var(--primary)]'
-                                    }`}
-                            >
-                                {filter.label}
-                            </button>
-                        );
-                    })}
-                </div>
+                <motion.div
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.1 }}
+                    className="mb-10 rounded-[2rem] border border-white/60 dark:border-gray-800 bg-white/70 dark:bg-gray-800/50 p-4 shadow-xl backdrop-blur-xl"
+                >
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                        {filters.map((filter) => {
+                            const isActive = category === filter.id;
+                            return (
+                                <motion.button
+                                    key={filter.id}
+                                    onClick={() => setCategory(filter.id)}
+                                    whileHover={{ y: -2, scale: 1.02 }}
+                                    whileTap={{ scale: 0.98 }}
+                                    className={`relative rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${isActive
+                                        ? 'text-white shadow-lg shadow-blue-500/20'
+                                        : 'bg-white/90 dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 hover:border-[var(--primary)] hover:text-[var(--primary)]'
+                                        }`}
+                                >
+                                    {isActive && (
+                                        <motion.span
+                                            layoutId="project-filter-pill"
+                                            className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--primary)] to-blue-500"
+                                            transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                                        />
+                                    )}
+                                    <span className="relative z-10">{filter.label}</span>
+                                </motion.button>
+                            );
+                        })}
+                    </div>
+                </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {projects.map((project) => (
-                        <ProjectCard key={project.id} project={project} />
-                    ))}
-                </div>
+                <AnimatePresence mode="wait">
+                    <motion.div
+                        key={category}
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -12 }}
+                        transition={{ duration: 0.25 }}
+                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                    >
+                        {projects.map((project, index) => (
+                            <ProjectCard key={`${category}-${project.id}`} project={project} index={index} />
+                        ))}
+                    </motion.div>
+                </AnimatePresence>
             </div>
         </div>
     );
