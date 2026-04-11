@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import StickySocials from "@/components/ui/StickySocials";
 import { Providers } from "@/components/Providers";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { PERSONAL_INFO } from "@/lib/portfolio-content";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,8 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Abdullah Al Rajin | AI-Powered Enterprise Architect",
-  description: "High-performance scalable systems for startups and enterprises.",
+  title: `${PERSONAL_INFO.name} | Full-Stack, Frontend, UI/UX & AI Engineer`,
+  description:
+    "React Developer and AI Engineer building production-ready web applications, business systems, AI-powered features, and user-centered digital products.",
 };
 
 export default function RootLayout({

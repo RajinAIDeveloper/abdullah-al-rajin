@@ -2,40 +2,45 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUp, Linkedin, Twitter, Facebook, Github } from "lucide-react";
+import { ArrowUp, Github, Globe, Linkedin, Mail } from "lucide-react";
 import { motion } from "framer-motion";
-import { useSiteData } from "@/components/SiteDataProvider";
+import { FOOTER_LINKS, PERSONAL_INFO, SOCIAL_LINKS } from "@/lib/portfolio-content";
 
 export default function Footer() {
-  const { snapshot } = useSiteData();
-  const footer = snapshot?.content?.footer || {};
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const brandText = footer?.brand?.text || "Abdullah Al Rajin";
+  const socialIconMap = {
+    linkedin: Linkedin,
+    github: Github,
+    portfolio: Globe,
+    email: Mail,
+  };
 
-  const socials = [
-    { icon: Linkedin, href: "https://linkedin.com/", label: "LinkedIn", color: "#0077b5", text: "text-white" },
-    { icon: Twitter, href: "https://twitter.com/", label: "Twitter", color: "#1DA1F2", text: "text-white" },
-    { icon: Facebook, href: "https://facebook.com/", label: "Facebook", color: "#1877f2", text: "text-white" },
-    { icon: Github, href: "https://github.com/", label: "GitHub", color: "#333", text: "text-white" },
+  const socials = SOCIAL_LINKS.map((social) => ({
+    ...social,
+    icon: socialIconMap[social.kind],
+    color:
+      social.kind === "linkedin"
+        ? "#0077b5"
+        : social.kind === "github"
+          ? "#333"
+          : social.kind === "portfolio"
+            ? "#2563eb"
+            : "#ea4335",
+    text: "text-white",
+  }));
+
+  const services = [
+    "React & Next.js Apps",
+    "UI/UX Implementation",
+    "Django & REST APIs",
+    "AI Feature Integration",
   ];
-
-  const quickLinks =
-    footer.quick_links || ["Home", "About", "Services", "Experience", "Projects"];
-  const services =
-    footer.services || [
-      "Fractional CTO",
-      "SaaS Architecture",
-      "Cloud Migration",
-      "Mobile Ecosystems",
-    ];
 
   return (
     <footer className="bg-white dark:bg-gray-950 border-t border-gray-100 dark:border-gray-800 pt-16 pb-8 relative overflow-hidden">
-      {/* Subtle background glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -bottom-20 left-1/4 w-60 h-60 bg-blue-400/5 dark:bg-blue-500/3 rounded-full blur-[80px]" />
         <div className="absolute -bottom-10 right-1/3 w-40 h-40 bg-purple-400/5 dark:bg-purple-500/3 rounded-full blur-[60px]" />
@@ -43,7 +48,6 @@ export default function Footer() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid md:grid-cols-4 gap-12 mb-16">
-          {/* Brand Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -51,25 +55,24 @@ export default function Footer() {
             transition={{ duration: 0.5 }}
             className="col-span-1 md:col-span-2"
           >
-            <Link href={footer?.brand?.href || "/"} className="inline-block mb-6 group">
+            <Link href="/" className="inline-block mb-6 group">
               <motion.span
                 whileHover={{ scale: 1.05 }}
                 className="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-[var(--primary)] to-[var(--secondary)] inline-block"
               >
-                {brandText}
+                {PERSONAL_INFO.name}
               </motion.span>
             </Link>
             <p className="text-gray-600 dark:text-gray-400 max-w-sm mb-8 leading-relaxed">
-              {footer.blurb ||
-                "Empowering businesses with scalable technology strategies. From architecture to execution, I help you build the future."}
+              {PERSONAL_INFO.summary}
             </p>
             <div className="flex gap-4">
               {socials.map((social, i) => (
                 <motion.a
                   key={social.label}
                   href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={social.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -86,7 +89,6 @@ export default function Footer() {
             </div>
           </motion.div>
 
-          {/* Quick Links */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -97,26 +99,25 @@ export default function Footer() {
               Quick Links
             </h4>
             <ul className="space-y-3">
-              {quickLinks.map((link: string, i: number) => (
+              {FOOTER_LINKS.map((link, i: number) => (
                 <motion.li
-                  key={link}
+                  key={link.label}
                   initial={{ opacity: 0, x: -10 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.15 + i * 0.05 }}
                 >
                   <Link
-                    href={`#${link.toLowerCase()}`}
+                    href={link.href}
                     className="text-gray-600 dark:text-gray-400 hover:text-[var(--primary)] transition-colors text-sm hover:translate-x-1 inline-block transition-transform"
                   >
-                    {link}
+                    {link.label}
                   </Link>
                 </motion.li>
               ))}
             </ul>
           </motion.div>
 
-          {/* Services */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -144,7 +145,6 @@ export default function Footer() {
           </motion.div>
         </div>
 
-        {/* Animated divider */}
         <motion.div
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
@@ -161,7 +161,7 @@ export default function Footer() {
             transition={{ delay: 0.3 }}
             className="text-sm text-gray-500 dark:text-gray-500"
           >
-            {"\u00A9"} {new Date().getFullYear()} {brandText} All rights reserved.
+            {"\u00A9"} {new Date().getFullYear()} {PERSONAL_INFO.name} All rights reserved.
           </motion.p>
 
           <motion.button

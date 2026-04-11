@@ -6,6 +6,7 @@ import { PDFDownloadLink } from '@react-pdf/renderer';
 import CertificateDocument from '@/components/pdf/CertificateDocument';
 import { Download, CheckCircle, Search } from 'lucide-react';
 import { apiGet } from '@/lib/api';
+import { PERSONAL_INFO } from '@/lib/portfolio-content';
 
 const PDFViewer = dynamic(
     () => import('@react-pdf/renderer').then((mod) => mod.PDFViewer),
@@ -75,7 +76,7 @@ export default function VerifyCertificate() {
                         Verify Certificate Authenticity
                     </h2>
                     <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                        Enter the unique Certificate ID to verify credentials issued by Arif&apos;s Academy.
+                        Enter the unique Certificate ID to verify credentials issued through {PERSONAL_INFO.name}&apos;s portfolio verification flow.
                     </p>
                 </div>
 

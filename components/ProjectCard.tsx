@@ -1,4 +1,6 @@
 import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 
 interface Project {
   id: number;
@@ -8,6 +10,8 @@ interface Project {
   tech_stack: string;
   outcome?: string;
   image_url?: string;
+  demo_url?: string;
+  github_url?: string;
   is_featured: boolean;
 }
 
@@ -21,11 +25,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   return (
     <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
       {project.image_url && (
-        <img 
-          src={project.image_url} 
-          alt={project.title} 
-          className="w-full h-48 object-cover"
-        />
+        <div className="relative w-full h-48">
+          <Image
+            src={project.image_url}
+            alt={project.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 33vw"
+          />
+        </div>
       )}
       <div className="p-6">
         <div className="flex justify-between items-start mb-2">
@@ -49,6 +57,29 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
                 <p className="text-sm font-semibold text-gray-700 dark:text-gray-200">Outcome:</p>
                 <p className="text-sm text-gray-600 dark:text-gray-300">{project.outcome}</p>
              </div>
+        )}
+
+        {(project.demo_url || project.github_url) && (
+          <div className="flex flex-wrap gap-2 mb-4">
+            {project.demo_url && (
+              <Link
+                href={project.demo_url}
+                target="_blank"
+                className="px-3 py-1.5 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                Live Demo
+              </Link>
+            )}
+            {project.github_url && (
+              <Link
+                href={project.github_url}
+                target="_blank"
+                className="px-3 py-1.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 text-xs font-semibold rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+              >
+                GitHub
+              </Link>
+            )}
+          </div>
         )}
 
         <div className="flex flex-wrap gap-2 mt-4">

@@ -7,34 +7,23 @@ import { ExternalLink, Github, ArrowRight } from 'lucide-react'
 import { useLanguage } from '../LanguageProvider'
 import Link from 'next/link'
 import { useSiteData } from '@/components/SiteDataProvider'
+import { FALLBACK_PROJECTS } from '@/lib/portfolio-content'
 
-// Deterministic pseudo-random to avoid hydration mismatch
 function seededRandom(seed: number): number {
-    const x = Math.sin(seed * 9301 + 49297) * 49311;
-    return x - Math.floor(x);
+    const x = Math.sin(seed * 9301 + 49297) * 49311
+    return x - Math.floor(x)
 }
 
-// Pre-compute dot positions
 const dots = Array.from({ length: 8 }).map((_, i) => ({
     left: `${(seededRandom(i * 3 + 500) * 80 + 10).toFixed(4)}%`,
     top: `${(seededRandom(i * 3 + 501) * 80 + 10).toFixed(4)}%`,
     duration: 3 + seededRandom(i * 3 + 502) * 3,
     delay: seededRandom(i * 3 + 503) * 5,
-}));
+}))
 
 export default function Projects() {
     const { t } = useLanguage()
     const { snapshot } = useSiteData()
-
-    const defaultProjects = [
-        {
-            title: "FinTech Dashboard",
-            description: "Real-time banking analytics serving 50k+ users. Built with Next.js and Go.",
-            tags: ["Next.js", "Go", "AWS"],
-            image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
-            links: { demo: "#", github: "#" },
-        },
-    ]
 
     const projects =
         snapshot?.featured_projects?.length
@@ -49,17 +38,21 @@ export default function Projects() {
                     title: p.title,
                     description: p.description,
                     tags,
-                    image: p.image_url || defaultProjects[0].image,
+                    image: p.image_url || "/image1.png",
                     links: { demo: p.demo_url || "#", github: p.github_url || "#" },
                 }
             })
-            : defaultProjects
+            : FALLBACK_PROJECTS.slice(0, 6).map((project) => ({
+                title: project.title,
+                description: project.description,
+                tags: project.techStack,
+                image: project.imageUrl || "/image1.png",
+                links: { demo: project.demoUrl || "#", github: project.githubUrl || "#" },
+            }))
 
     return (
         <section id="projects" className="py-20 bg-white dark:bg-gray-950 relative overflow-hidden">
-            {/* Circuit Board / Grid Lines Background */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                {/* Horizontal animated lines */}
                 {Array.from({ length: 5 }).map((_, i) => (
                     <motion.div
                         key={`h-${i}`}
@@ -81,7 +74,6 @@ export default function Projects() {
                         }}
                     />
                 ))}
-                {/* Vertical animated lines */}
                 {Array.from({ length: 4 }).map((_, i) => (
                     <motion.div
                         key={`v-${i}`}
@@ -103,7 +95,6 @@ export default function Projects() {
                         }}
                     />
                 ))}
-                {/* Glowing dots at intersections */}
                 {dots.map((dot, i) => (
                     <motion.div
                         key={`dot-${i}`}
@@ -127,7 +118,6 @@ export default function Projects() {
             </div>
 
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
                 <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
                     <motion.div
                         initial={{ opacity: 0, x: -15 }}
@@ -135,10 +125,10 @@ export default function Projects() {
                         viewport={{ once: true }}
                     >
                         <h2 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
-                            {t('projects.title') || "Featured Projects"}
+                            {t('projects.title') || "Selected Projects"}
                         </h2>
                         <p className="mt-2 text-base text-gray-600 dark:text-gray-300 max-w-lg">
-                            {t('projects.subtitle') || "Complex systems and user-centric applications."}
+                            {t('projects.subtitle') || "Production-ready apps, business systems, and AI-powered products."}
                         </p>
                     </motion.div>
 
@@ -169,7 +159,6 @@ export default function Projects() {
                             whileHover={{ y: -6 }}
                             className="group bg-gray-50 dark:bg-gray-900 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-800 hover:shadow-xl hover:shadow-blue-500/5 dark:hover:shadow-blue-500/10 transition-all duration-300"
                         >
-                            {/* Image with hover overlay */}
                             <div className="h-44 w-full relative overflow-hidden">
                                 <Image
                                     src={project.image}
@@ -180,24 +169,27 @@ export default function Projects() {
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
 
-                                {/* Hover overlay with links */}
                                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-3">
-                                    <motion.a
-                                        href={project.links.github}
-                                        initial={{ scale: 0 }}
-                                        whileHover={{ scale: 1.1 }}
-                                        className="p-3 bg-white/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-colors"
-                                    >
-                                        <Github className="w-5 h-5" />
-                                    </motion.a>
-                                    <motion.a
-                                        href={project.links.demo}
-                                        initial={{ scale: 0 }}
-                                        whileHover={{ scale: 1.1 }}
-                                        className="p-3 bg-white/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-colors"
-                                    >
-                                        <ExternalLink className="w-5 h-5" />
-                                    </motion.a>
+                                    {project.links.github !== "#" && (
+                                        <motion.a
+                                            href={project.links.github}
+                                            initial={{ scale: 0 }}
+                                            whileHover={{ scale: 1.1 }}
+                                            className="p-3 bg-white/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-colors"
+                                        >
+                                            <Github className="w-5 h-5" />
+                                        </motion.a>
+                                    )}
+                                    {project.links.demo !== "#" && (
+                                        <motion.a
+                                            href={project.links.demo}
+                                            initial={{ scale: 0 }}
+                                            whileHover={{ scale: 1.1 }}
+                                            className="p-3 bg-white/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-colors"
+                                        >
+                                            <ExternalLink className="w-5 h-5" />
+                                        </motion.a>
+                                    )}
                                 </div>
                             </div>
 
@@ -228,7 +220,6 @@ export default function Projects() {
                         </motion.div>
                     ))}
                 </div>
-
             </div>
         </section>
     )

@@ -4,17 +4,15 @@ import React, { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react'
 import { useLanguage } from '../LanguageProvider'
-import { useSiteData } from '@/components/SiteDataProvider'
 import { apiPost } from '@/lib/api'
+import { CONTACT_SUBJECTS, PERSONAL_INFO, SOCIAL_LINKS } from '@/lib/portfolio-content'
 
 export default function Contact() {
     const { t } = useLanguage()
-    const { snapshot } = useSiteData()
-    const contact = snapshot?.content?.contact
 
     const subjects: string[] = useMemo(
-        () => contact?.subjects || ["Strategic Consultancy", "Fractional CTO Services", "Project Development", "Other"],
-        [contact?.subjects]
+        () => [...CONTACT_SUBJECTS],
+        []
     )
 
     const [name, setName] = useState("")
@@ -40,7 +38,6 @@ export default function Contact() {
 
     return (
         <section id="contact" className="py-20 bg-gray-50 dark:bg-gray-900 relative overflow-hidden">
-            {/* Animated Concentric Rings Background */}
             <div className="absolute inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
                 {Array.from({ length: 4 }).map((_, i) => (
                     <motion.div
@@ -80,15 +77,14 @@ export default function Contact() {
                     className="text-center mb-12"
                 >
                     <h2 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
-                        {contact?.title || t('contact.title') || "Get In Touch"}
+                        {t('contact.title') || "Let's Build Something Useful"}
                     </h2>
                     <p className="mt-2 text-base text-gray-600 dark:text-gray-300 max-w-lg mx-auto">
-                        {contact?.subtitle || t('contact.subtitle') || "Ready to scale your technology? Let's discuss."}
+                        {t('contact.subtitle') || "Available for frontend, full-stack, UI/UX, and AI product work."}
                     </p>
                 </motion.div>
 
                 <div className="grid md:grid-cols-2 gap-8">
-                    {/* Contact Info */}
                     <motion.div
                         initial={{ opacity: 0, x: -30 }}
                         whileInView={{ opacity: 1, x: 0 }}
@@ -96,7 +92,6 @@ export default function Contact() {
                         transition={{ duration: 0.5 }}
                         className="bg-[var(--primary)] rounded-2xl p-8 text-white shadow-xl relative overflow-hidden"
                     >
-                        {/* Floating decoration */}
                         <motion.div
                             animate={{ y: [0, -10, 0], x: [0, 5, 0] }}
                             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -112,9 +107,9 @@ export default function Contact() {
 
                         <div className="space-y-6 relative">
                             {[
-                                { icon: Mail, label: "Email", value: contact?.email || "arif@example.com" },
-                                { icon: Phone, label: "Phone", value: contact?.phone || "+880 1XXX XXXXXX" },
-                                { icon: MapPin, label: "Location", value: contact?.location || "Dhaka, Bangladesh" },
+                                { icon: Mail, label: "Email", value: PERSONAL_INFO.email },
+                                { icon: Phone, label: "Phone", value: PERSONAL_INFO.phone },
+                                { icon: MapPin, label: "Location", value: PERSONAL_INFO.location },
                             ].map((item, i) => (
                                 <motion.div
                                     key={item.label}
@@ -140,15 +135,13 @@ export default function Contact() {
 
                         <div className="mt-8 pt-8 border-t border-white/20 relative">
                             <h4 className="font-semibold text-sm mb-3">Connect on Socials</h4>
-                            <div className="flex gap-3">
-                                {(contact?.socials || [
-                                    { label: "LinkedIn", href: "#" },
-                                    { label: "GitHub", href: "#" },
-                                    { label: "Twitter", href: "#" },
-                                ]).map((social: { label: string; href?: string }, i: number) => (
+                            <div className="flex gap-3 flex-wrap">
+                                {SOCIAL_LINKS.map((social, i: number) => (
                                     <motion.a
                                         key={social.label}
-                                        href={social.href || "#"}
+                                        href={social.href}
+                                        target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                                        rel={social.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                                         initial={{ opacity: 0, y: 10 }}
                                         whileInView={{ opacity: 1, y: 0 }}
                                         viewport={{ once: true }}
@@ -163,7 +156,6 @@ export default function Contact() {
                         </div>
                     </motion.div>
 
-                    {/* Contact Form */}
                     <motion.div
                         initial={{ opacity: 0, x: 30 }}
                         whileInView={{ opacity: 1, x: 0 }}
@@ -233,7 +225,6 @@ export default function Contact() {
                                 whileTap={{ scale: 0.98 }}
                                 className="relative w-full py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl font-bold text-sm hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-60 overflow-hidden"
                             >
-                                {/* Ripple overlay */}
                                 <span className="absolute inset-0 bg-white/10 opacity-0 active:opacity-100 transition-opacity" />
                                 <AnimatePresence mode="wait">
                                     {status === "sending" ? (
@@ -247,7 +238,7 @@ export default function Contact() {
                                         </motion.span>
                                     ) : status === "error" ? (
                                         <motion.span key="error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                                            Failed — Try Again
+                                            Failed to send. Try again.
                                         </motion.span>
                                     ) : (
                                         <motion.span key="idle" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="flex items-center gap-2">

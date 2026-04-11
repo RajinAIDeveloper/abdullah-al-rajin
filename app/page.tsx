@@ -1,12 +1,9 @@
 import Hero from "@/components/ui/Hero";
 import Skills from "@/components/ui/Skills";
 import Products from "@/components/ui/Products";
-import About from "@/components/ui/About";
-import Experience from "@/components/ui/Experience";
 import Services from "@/components/ui/Services";
 import Contact from "@/components/ui/Contact";
 import Footer from "@/components/ui/Footer";
-import Projects from "@/components/ui/Projects";
 import CursorBackground from "@/components/ui/CursorBackground";
 import { BackgroundBeams } from "@/components/ui/BackgroundBeams";
 

@@ -2,15 +2,30 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Linkedin, Twitter, Facebook, Github } from 'lucide-react'
+import { Github, Globe, Linkedin, Mail } from 'lucide-react'
+import { SOCIAL_LINKS } from '@/lib/portfolio-content'
 
 export default function StickySocials() {
-    const socials = [
-        { icon: Linkedin, href: "https://linkedin.com/", label: "LinkedIn", color: "#0077b5", text: "text-white" },
-        { icon: Twitter, href: "https://twitter.com/", label: "Twitter", color: "#1DA1F2", text: "text-white" },
-        { icon: Facebook, href: "https://facebook.com/", label: "Facebook", color: "#1877f2", text: "text-white" },
-        { icon: Github, href: "https://github.com/", label: "GitHub", color: "#333", text: "text-white" },
-    ]
+    const iconMap = {
+        linkedin: Linkedin,
+        github: Github,
+        portfolio: Globe,
+        email: Mail,
+    }
+
+    const socials = SOCIAL_LINKS.map((social) => ({
+        ...social,
+        icon: iconMap[social.kind],
+        color:
+            social.kind === "linkedin"
+                ? "#0077b5"
+                : social.kind === "github"
+                    ? "#333"
+                    : social.kind === "portfolio"
+                        ? "#2563eb"
+                        : "#ea4335",
+        text: "text-white",
+    }))
 
     return (
         <div className="fixed right-6 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col gap-4">
@@ -19,8 +34,8 @@ export default function StickySocials() {
                     <motion.a
                         key={social.label}
                         href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                        rel={social.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.5 + i * 0.1 }}
@@ -38,7 +53,6 @@ export default function StickySocials() {
                 ))}
             </div>
 
-            {/* Vertical Line */}
             <motion.div
                 initial={{ height: 0 }}
                 animate={{ height: 80 }}

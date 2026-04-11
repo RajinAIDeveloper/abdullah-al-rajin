@@ -6,6 +6,7 @@ import { Menu, X, Globe, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from './LanguageProvider'
+import { PERSONAL_INFO } from '@/lib/portfolio-content'
 
 const NAV_SECTIONS = ['home', 'skills', 'products', 'services', 'contact']
 
@@ -18,6 +19,7 @@ export default function Navbar() {
     const [mounted, setMounted] = useState(false)
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setMounted(true)
         const handleScroll = () => {
             setScrolled(window.scrollY > 20)
@@ -41,6 +43,7 @@ export default function Navbar() {
 
     useEffect(() => {
         window.addEventListener('scroll', updateActiveSection, { passive: true })
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         updateActiveSection()
         return () => window.removeEventListener('scroll', updateActiveSection)
     }, [updateActiveSection])
@@ -74,7 +77,7 @@ export default function Navbar() {
                             A
                         </motion.div>
                         <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300">
-                            Abdullah Al Rajin
+                            {PERSONAL_INFO.name}
                         </span>
                     </Link>
 

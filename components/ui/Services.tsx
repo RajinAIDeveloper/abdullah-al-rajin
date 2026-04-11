@@ -4,47 +4,42 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import {
     Cpu,
-    ShieldCheck,
     Code2,
     BarChart,
     Workflow,
     ArrowUpRight
 } from 'lucide-react'
-import { useLanguage } from '../LanguageProvider'
 
 export default function Services() {
-    const { t } = useLanguage()
-
     const services = [
         {
-            icon: Workflow,
-            title: "AI & Intelligent Automation",
-            description: "Implementing cutting-edge AI solutions and LLM integrations to automate complex business processes and drive intelligent decision-making.",
-            gradient: "from-purple-600 to-pink-500"
-        },
-        {
             icon: Code2,
-            title: "Enterprise SE (Meta Certified)",
-            description: "High-performance full-stack development. Building scalable, secure, and user-centric applications using modern frameworks and best practices.",
+            title: "React & Frontend Development",
+            description: "Responsive, component-driven interfaces built with React, TypeScript, JavaScript, HTML5, and CSS3 for polished user experiences.",
             gradient: "from-indigo-600 to-blue-500"
         },
         {
-            icon: ShieldCheck,
-            title: "IT Audit & Compliance",
-            description: "Comprehensive ISACA CISA standard audits. Ensuring your systems are secure, compliant with global standards, and architected for risk mitigation.",
-            gradient: "from-emerald-600 to-teal-500"
+            icon: Cpu,
+            title: "Full-Stack Web Applications",
+            description: "End-to-end product development using Python, Django, REST APIs, authentication systems, and modern frontend architecture.",
+            gradient: "from-purple-600 to-pink-500"
         },
         {
             icon: BarChart,
-            title: "Financial Tech Automation",
-            description: "Bridging the gap between code and finance. Specialized in Intuit/Tally automation and custom accounting integrations for efficiency.",
+            title: "UI/UX Implementation",
+            description: "User-centered UI delivery informed by UX research, wireframes, prototypes, responsive behavior, and accessibility-minded design.",
             gradient: "from-orange-600 to-amber-500"
+        },
+        {
+            icon: Workflow,
+            title: "AI Features & Automation",
+            description: "AI integrations, prompt-driven workflows, automation tooling, and intelligent product features that support real business use cases.",
+            gradient: "from-emerald-600 to-teal-500"
         }
     ]
 
     return (
         <section id="services" className="py-24 bg-white dark:bg-gray-950 relative overflow-hidden">
-            {/* Background elements */}
             <div className="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.05]">
                 <div className="absolute top-0 right-0 w-[500px] h-[500px] border border-blue-500 rounded-full -translate-y-1/2 translate-x-1/2" />
                 <div className="absolute bottom-0 left-0 w-[500px] h-[500px] border border-purple-500 rounded-full translate-y-1/2 -translate-x-1/2" />
@@ -59,10 +54,10 @@ export default function Services() {
                         className="max-w-xl text-center md:text-left"
                     >
                         <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight">
-                            Elite <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400">Technical Services</span>
+                            Focused <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400">Product Services</span>
                         </h2>
                         <p className="text-lg text-gray-600 dark:text-gray-400 font-medium">
-                            Premium consultancy and execution at the intersection of technology, security, and finance.
+                            Practical frontend, full-stack, UI/UX, and AI execution shaped by shipped products and client-facing systems.
                         </p>
                     </motion.div>
 
@@ -74,7 +69,7 @@ export default function Services() {
                     >
                         <div className="px-6 py-3 rounded-full border border-gray-200 dark:border-gray-800 text-sm font-semibold text-gray-500 dark:text-gray-400 flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                            Available for Global Engagements
+                            Open to full-time, freelance, and product collaborations
                         </div>
                     </motion.div>
                 </div>
@@ -90,7 +85,6 @@ export default function Services() {
                             whileHover={{ y: -8 }}
                             className="group relative bg-gray-50 dark:bg-gray-900/50 p-8 rounded-3xl border border-gray-100 dark:border-gray-800 transition-all hover:shadow-2xl hover:shadow-blue-500/10"
                         >
-                            {/* Decorative gradient corner */}
                             <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-10 transition-opacity rounded-bl-full`} />
 
                             <div className="relative z-10">
@@ -113,7 +107,6 @@ export default function Services() {
                         </motion.div>
                     ))}
 
-                    {/* Custom contact card */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -122,8 +115,8 @@ export default function Services() {
                         className="bg-gradient-to-br from-blue-600 to-indigo-700 p-8 rounded-3xl flex flex-col justify-between text-white shadow-xl shadow-blue-500/20"
                     >
                         <div>
-                            <h3 className="text-2xl font-bold mb-4">Have a complex project in mind?</h3>
-                            <p className="opacity-90 mb-6">Let's discuss how my cross-disciplinary expertise can help your business scale.</p>
+                            <h3 className="text-2xl font-bold mb-4">Need a frontend, full-stack, or AI product partner?</h3>
+                            <p className="opacity-90 mb-6">Let&apos;s discuss how your product can move from idea to reliable implementation.</p>
                         </div>
                         <a href="#contact" className="w-full py-4 bg-white text-blue-600 rounded-2xl font-bold text-center hover:bg-gray-50 transition-colors">
                             Start a Conversation
