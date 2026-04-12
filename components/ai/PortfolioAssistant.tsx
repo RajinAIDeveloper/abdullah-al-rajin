@@ -6,6 +6,7 @@ import {
   BriefcaseBusiness,
   ChevronDown,
   ChevronUp,
+  Divide,
   FolderKanban,
   GraduationCap,
   Loader2,
@@ -251,7 +252,7 @@ export default function PortfolioAssistant() {
 
       <SheetContent
         className={cn(
-          "flex flex-col border-0 p-0 shadow-2xl",
+          "flex flex-col border-0 p-0 shadow-2xl overflow-hidden",
           "bg-white/95 backdrop-blur-xl dark:bg-slate-950/95",
           "bottom-0 left-0 right-0 top-auto h-[92dvh] rounded-t-[2.5rem]",
           "sm:bottom-6 sm:right-6 sm:top-6 sm:left-auto sm:h-auto sm:max-h-[85vh] sm:w-[28rem] sm:rounded-[2rem]"
@@ -361,7 +362,6 @@ export default function PortfolioAssistant() {
                 </p>
               </div>
             )}
-
             {messages.map((message, index) => (
               <AssistantMessage key={`${message.createdAt}-${index}`} role={message.role} content={message.content} />
             ))}
