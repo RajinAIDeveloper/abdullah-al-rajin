@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { Suspense, useMemo } from 'react';
 import Link from 'next/link';
 import ProjectCard from '@/components/ProjectCard';
 import {
@@ -10,10 +10,12 @@ import {
     LMS_SHOWCASE_PROJECTS,
     OTHER_SHOWCASE_PROJECTS,
 } from '@/lib/portfolio-content';
-import { ArrowLeft, Sparkles } from 'lucide-react';
+import { ArrowLeft, Search, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 type Category = 'all' | 'frontend' | 'fullstack' | 'aiml' | 'lms' | 'other';
+const validCategories: Category[] = ['all', 'frontend', 'fullstack', 'aiml', 'lms', 'other'];
 
 const frontendProjects = FRONTEND_SHOWCASE_PROJECTS.map((project, index) => ({
     id: index + 1,
@@ -82,17 +84,65 @@ const otherProjects = OTHER_SHOWCASE_PROJECTS.map((project, index) => ({
 
 const allProjects = [...frontendProjects, ...fullStackProjects, ...aiMlProjects, ...lmsProjects, ...otherProjects];
 
-export default function ProjectsPage() {
-    const [category, setCategory] = useState<Category>('all');
+function ProjectsContent() {
+    const router = useRouter();
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+    const categoryParam = searchParams.get('category');
+    const searchQuery = searchParams.get('q') || '';
+    const category = validCategories.includes(categoryParam as Category) ? (categoryParam as Category) : 'all';
+
+    const updateParams = (updates: Record<string, string | null>) => {
+        const params = new URLSearchParams(searchParams.toString());
+        Object.entries(updates).forEach(([key, value]) => {
+            if (!value) {
+                params.delete(key);
+                return;
+            }
+            params.set(key, value);
+        });
+
+        const next = params.toString();
+        router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false });
+    };
 
     const projects = useMemo(() => {
-        if (category === 'frontend') return frontendProjects;
-        if (category === 'fullstack') return fullStackProjects;
-        if (category === 'aiml') return aiMlProjects;
-        if (category === 'lms') return lmsProjects;
-        if (category === 'other') return otherProjects;
-        return allProjects;
-    }, [category]);
+        let filteredProjects = allProjects;
+
+        if (category === 'frontend') filteredProjects = frontendProjects;
+        if (category === 'fullstack') filteredProjects = fullStackProjects;
+        if (category === 'aiml') filteredProjects = aiMlProjects;
+        if (category === 'lms') filteredProjects = lmsProjects;
+        if (category === 'other') filteredProjects = otherProjects;
+
+        const normalizedQuery = searchQuery.trim().toLowerCase();
+        if (!normalizedQuery) {
+            return filteredProjects;
+        }
+
+        return filteredProjects.filter((project) => {
+            const techStack = (() => {
+                try {
+                    return JSON.parse(project.tech_stack || '[]') as string[];
+                } catch {
+                    return [];
+                }
+            })();
+
+            const haystack = [
+                project.title,
+                project.client,
+                project.description,
+                project.outcome,
+                ...techStack,
+            ]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase();
+
+            return haystack.includes(normalizedQuery);
+        });
+    }, [category, searchQuery]);
 
     const categoryMeta = {
         all: {
@@ -185,13 +235,26 @@ export default function ProjectsPage() {
                     transition={{ duration: 0.6, delay: 0.1 }}
                     className="mb-10 rounded-[2rem] border border-white/60 dark:border-gray-800 bg-white/70 dark:bg-gray-800/50 p-4 shadow-xl backdrop-blur-xl"
                 >
+                    <div className="mb-4">
+                        <div className="relative mx-auto max-w-xl">
+                            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                            <input
+                                type="text"
+                                value={searchQuery}
+                                onChange={(event) => updateParams({ q: event.target.value || null })}
+                                placeholder="Search projects by title, stack, client, or outcome"
+                                className="w-full rounded-2xl border border-gray-200 bg-white/90 py-3 pl-11 pr-4 text-sm text-gray-900 outline-none transition focus:border-[var(--primary)] dark:border-gray-700 dark:bg-gray-900/70 dark:text-white"
+                            />
+                        </div>
+                    </div>
+
                     <div className="flex flex-wrap items-center justify-center gap-3">
                         {filters.map((filter) => {
                             const isActive = category === filter.id;
                             return (
                                 <motion.button
                                     key={filter.id}
-                                    onClick={() => setCategory(filter.id)}
+                                    onClick={() => updateParams({ category: filter.id === 'all' ? null : filter.id })}
                                     whileHover={{ y: -2, scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
                                     className={`relative rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${isActive
@@ -215,7 +278,7 @@ export default function ProjectsPage() {
 
                 <AnimatePresence mode="wait">
                     <motion.div
-                        key={category}
+                        key={`${category}-${searchQuery}`}
                         initial={{ opacity: 0, y: 18 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -12 }}
@@ -227,7 +290,29 @@ export default function ProjectsPage() {
                         ))}
                     </motion.div>
                 </AnimatePresence>
+
+                {projects.length === 0 ? (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="rounded-[2rem] border border-dashed border-gray-300 bg-white/70 px-6 py-12 text-center text-gray-500 backdrop-blur dark:border-gray-700 dark:bg-gray-800/40 dark:text-gray-300"
+                    >
+                        No projects matched this filter. Try a different category or search term.
+                    </motion.div>
+                ) : null}
             </div>
         </div>
+    );
+}
+
+export default function ProjectsPage() {
+    return (
+        <Suspense fallback={
+            <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+                <div className="animate-pulse text-gray-400">Loading projects...</div>
+            </div>
+        }>
+            <ProjectsContent />
+        </Suspense>
     );
 }

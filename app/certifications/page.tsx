@@ -4,7 +4,7 @@ import React, { useMemo, useState, Suspense } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Award, ExternalLink, Search, SlidersHorizontal, ArrowLeft, Calendar, Building2 } from 'lucide-react'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useSiteData } from '@/components/SiteDataProvider'
 import { FALLBACK_CERTIFICATIONS } from '@/lib/portfolio-content'
 
@@ -12,8 +12,13 @@ type SortOption = "newest" | "oldest" | "name-asc" | "name-desc"
 
 function CertificationsContent() {
     const { snapshot } = useSiteData()
+    const router = useRouter()
+    const pathname = usePathname()
     const searchParams = useSearchParams()
     const serviceParam = searchParams.get("service")
+    const categoryParam = searchParams.get("category")
+    const orgParam = searchParams.get("org")
+    const qParam = searchParams.get("q")
 
     type Cert = {
         name: string
@@ -58,16 +63,33 @@ function CertificationsContent() {
         return ["All", ...Array.from(u).sort()]
     }, [certifications])
 
-    const initialCategory = useMemo(() => {
-        if (!serviceParam) return "All"
-        const match = categoriesList.find((cat) => cat.toLowerCase().replace(/\s+/g, '-') === serviceParam)
-        return match || "All"
-    }, [categoriesList, serviceParam])
-
-    const [selectedOrg, setSelectedOrg] = useState("All")
-    const [selectedCategory, setSelectedCategory] = useState(initialCategory)
     const [sortBy, setSortBy] = useState<SortOption>("name-asc")
-    const [searchQuery, setSearchQuery] = useState("")
+    const searchQuery = qParam || ""
+    const normalizedCategory = categoryParam || serviceParam
+    const selectedCategory = useMemo(() => {
+        if (!normalizedCategory) return "All"
+        return categoriesList.find((cat) => cat.toLowerCase().replace(/\s+/g, '-') === normalizedCategory.toLowerCase()) || "All"
+    }, [categoriesList, normalizedCategory])
+    const selectedOrg = useMemo(() => {
+        if (!orgParam) return "All"
+        return organizationsList.find((org) => org.toLowerCase() === orgParam.toLowerCase()) || "All"
+    }, [orgParam, organizationsList])
+
+    const updateParams = (updates: Record<string, string | null>) => {
+        const params = new URLSearchParams(searchParams.toString())
+        Object.entries(updates).forEach(([key, value]) => {
+            if (!value) {
+                params.delete(key)
+                return
+            }
+            params.set(key, value)
+        })
+
+        const next = params.toString()
+        router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false })
+    }
+
+    const toParamSlug = (value: string) => value.toLowerCase().replace(/\s+/g, '-')
 
     const filteredCerts = useMemo(() => {
         const result = certifications.filter(cert => {
@@ -165,7 +187,7 @@ function CertificationsContent() {
                                 type="text"
                                 placeholder="Search certifications..."
                                 value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
+                                onChange={(e) => updateParams({ q: e.target.value || null })}
                                 className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-blue-500 outline-none transition-all text-gray-900 dark:text-white"
                             />
                         </div>
@@ -192,7 +214,7 @@ function CertificationsContent() {
                             {organizationsList.map(org => (
                                 <button
                                     key={org}
-                                    onClick={() => setSelectedOrg(org)}
+                                    onClick={() => updateParams({ org: org === "All" ? null : org })}
                                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${selectedOrg === org
                                         ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
                                         : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600'
@@ -212,7 +234,10 @@ function CertificationsContent() {
                             {categoriesList.map(cat => (
                                 <button
                                     key={cat}
-                                    onClick={() => setSelectedCategory(cat)}
+                                    onClick={() => updateParams({
+                                        category: cat === "All" ? null : toParamSlug(cat),
+                                        service: null,
+                                    })}
                                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${selectedCategory === cat
                                         ? 'bg-purple-600 text-white shadow-md shadow-purple-500/25'
                                         : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-purple-300 dark:hover:border-purple-600'
@@ -301,7 +326,7 @@ function CertificationsContent() {
                         <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">No certifications found</h3>
                         <p className="text-sm text-gray-500 dark:text-gray-400">Try adjusting your filters or search query.</p>
                         <button
-                            onClick={() => { setSelectedOrg("All"); setSelectedCategory("All"); setSearchQuery("") }}
+                            onClick={() => updateParams({ org: null, category: null, service: null, q: null })}
                             className="mt-4 px-4 py-2 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors"
                         >
                             Clear all filters

@@ -4,7 +4,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Award, Download, FolderOpen } from 'lucide-react'
+import { ArrowRight, Award, Download, FolderOpen, MessageSquareMore } from 'lucide-react'
 import { useLanguage } from '../LanguageProvider'
 import { PERSONAL_INFO } from '@/lib/portfolio-content'
 
@@ -51,6 +51,15 @@ const TypingText = ({ text }: { text: string }) => {
 
 export default function Hero() {
     const { t } = useLanguage()
+    const openAdvisor = () => {
+        window.dispatchEvent(
+            new CustomEvent("portfolio-assistant:open", {
+                detail: {
+                    prompt: "What should a client know first about Abdullah Rajin?",
+                },
+            }),
+        )
+    }
 
     return (
         <section className="relative min-h-[75vh] flex items-center justify-center pt-4 pb-12 overflow-hidden" id="home">
@@ -115,6 +124,21 @@ export default function Hero() {
                                         <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                     </span>
                                 </Link>
+                            </motion.div>
+
+                            <motion.div
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.98 }}
+                                className="w-full sm:w-auto"
+                            >
+                                <button
+                                    type="button"
+                                    onClick={openAdvisor}
+                                    className="w-full sm:w-auto px-8 py-4 bg-white/80 dark:bg-white/6 text-gray-900 dark:text-white rounded-2xl font-bold shadow-xl shadow-slate-300/20 dark:shadow-black/30 border border-gray-200/70 dark:border-white/10 flex items-center justify-center gap-3 transition-all backdrop-blur-xl"
+                                >
+                                    <MessageSquareMore className="w-5 h-5 text-cyan-500" />
+                                    Ask AI Advisor
+                                </button>
                             </motion.div>
 
                             <motion.div

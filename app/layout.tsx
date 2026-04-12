@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import StickySocials from "@/components/ui/StickySocials";
 import { Providers } from "@/components/Providers";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import PortfolioAssistant from "@/components/ai/PortfolioAssistant";
 import { PERSONAL_INFO } from "@/lib/portfolio-content";
 import "./globals.css";
 
@@ -40,6 +41,7 @@ export default function RootLayout({
             <main className="pt-16 min-h-screen">
               {children}
             </main>
+            <PortfolioAssistant />
           </LanguageProvider>
         </Providers>
       </body>

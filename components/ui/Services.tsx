@@ -9,34 +9,15 @@ import {
     Workflow,
     ArrowUpRight
 } from 'lucide-react'
+import { HOME_SERVICE_CARDS } from '@/lib/portfolio-assistant-data'
 
 export default function Services() {
-    const services = [
-        {
-            icon: Code2,
-            title: "React & Frontend Development",
-            description: "Responsive, component-driven interfaces built with React, TypeScript, JavaScript, HTML5, and CSS3 for polished user experiences.",
-            gradient: "from-indigo-600 to-blue-500"
-        },
-        {
-            icon: Cpu,
-            title: "Full-Stack Web Applications",
-            description: "End-to-end product development using Python, Django, REST APIs, authentication systems, and modern frontend architecture.",
-            gradient: "from-purple-600 to-pink-500"
-        },
-        {
-            icon: BarChart,
-            title: "UI/UX Implementation",
-            description: "User-centered UI delivery informed by UX research, wireframes, prototypes, responsive behavior, and accessibility-minded design.",
-            gradient: "from-orange-600 to-amber-500"
-        },
-        {
-            icon: Workflow,
-            title: "AI Features & Automation",
-            description: "AI integrations, prompt-driven workflows, automation tooling, and intelligent product features that support real business use cases.",
-            gradient: "from-emerald-600 to-teal-500"
-        }
-    ]
+    const iconMap = {
+        Cpu,
+        Code2,
+        BarChart,
+        Workflow,
+    }
 
     return (
         <section id="services" className="py-24 bg-white dark:bg-gray-950 relative overflow-hidden">
@@ -75,9 +56,12 @@ export default function Services() {
                 </div>
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {services.map((service, index) => (
+                    {HOME_SERVICE_CARDS.map((service, index) => {
+                        const Icon = iconMap[service.icon as keyof typeof iconMap] || Code2
+
+                        return (
                         <motion.div
-                            key={index}
+                            key={service.id}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
@@ -89,7 +73,7 @@ export default function Services() {
 
                             <div className="relative z-10">
                                 <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center text-white mb-6 shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform`}>
-                                    <service.icon className="w-7 h-7" />
+                                    <Icon className="w-7 h-7" />
                                 </div>
 
                                 <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
@@ -105,7 +89,7 @@ export default function Services() {
                                 </div>
                             </div>
                         </motion.div>
-                    ))}
+                    )})}
 
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}

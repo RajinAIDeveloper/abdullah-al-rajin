@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenRouter Free Agents"
+  short_description: "Portable OpenRouter advisor and action agent pattern"
+  default_prompt: "Use $openrouter-free-app-agents to add an OpenRouter advisor and a structured action agent to my app."

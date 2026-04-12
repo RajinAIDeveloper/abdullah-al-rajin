@@ -13,6 +13,9 @@ const NAV_SECTIONS = ['home', 'skills', 'products', 'services', 'contact']
 
 export default function Navbar() {
     const pathname = usePathname()
+    const isHomePage = pathname === '/'
+    const isProjectsPage = pathname === '/projects'
+    const isCertificationsPage = pathname === '/certifications'
     const [isOpen, setIsOpen] = useState(false)
     const [scrolled, setScrolled] = useState(false)
     const [activeSection, setActiveSection] = useState('home')
@@ -44,21 +47,38 @@ export default function Navbar() {
     }, [])
 
     useEffect(() => {
+        if (!isHomePage) return
         window.addEventListener('scroll', updateActiveSection, { passive: true })
         // eslint-disable-next-line react-hooks/set-state-in-effect
         updateActiveSection()
         return () => window.removeEventListener('scroll', updateActiveSection)
-    }, [updateActiveSection])
+    }, [isHomePage, updateActiveSection])
 
-    if (!mounted || pathname === '/projects') return null
+    if (!mounted) return null
 
-    const navLinks = [
-        { name: t('nav.home'), href: '#home', section: 'home' },
-        { name: 'Skills', href: '#skills', section: 'skills' },
-        { name: 'Products', href: '#products', section: 'products' },
-        { name: t('nav.services'), href: '#services', section: 'services' },
-        { name: t('nav.contact'), href: '#contact', section: 'contact' },
-    ]
+    const currentActiveSection = isHomePage
+        ? activeSection
+        : isProjectsPage
+            ? 'projects'
+            : isCertificationsPage
+                ? 'certifications'
+                : 'home'
+
+    const navLinks = isHomePage
+        ? [
+            { name: t('nav.home'), href: '#home', section: 'home' },
+            { name: 'Skills', href: '#skills', section: 'skills' },
+            { name: 'Products', href: '#products', section: 'products' },
+            { name: t('nav.services'), href: '#services', section: 'services' },
+            { name: t('nav.contact'), href: '#contact', section: 'contact' },
+        ]
+        : [
+            { name: 'Home', href: '/', section: 'home' },
+            { name: 'Skills', href: '/#skills', section: 'skills' },
+            { name: 'Projects', href: '/projects', section: 'projects' },
+            { name: 'Certifications', href: '/certifications', section: 'certifications' },
+            { name: 'Contact', href: '/#contact', section: 'contact' },
+        ]
 
     return (
         <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled
@@ -86,7 +106,7 @@ export default function Navbar() {
                     {/* Desktop Navigation */}
                     <div className="hidden md:flex items-center gap-1 bg-gray-100/70 dark:bg-gray-800/50 rounded-full px-1.5 py-1.5 backdrop-blur-sm">
                         {navLinks.map((link) => {
-                            const isActive = activeSection === link.section
+                            const isActive = currentActiveSection === link.section
                             return (
                                 <Link
                                     key={link.name}
@@ -162,7 +182,7 @@ export default function Navbar() {
 
                         {/* CTA */}
                         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                            <Link href="#contact" className="px-5 py-2.5 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-sm font-semibold rounded-full shadow-lg shadow-blue-500/25 transition-all">
+                            <Link href={isHomePage ? "#contact" : "/#contact"} className="px-5 py-2.5 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white text-sm font-semibold rounded-full shadow-lg shadow-blue-500/25 transition-all">
                                 Let&apos;s Talk
                             </Link>
                         </motion.div>
@@ -209,7 +229,7 @@ export default function Navbar() {
                                 >
                                     <Link
                                         href={link.href}
-                                        className={`block text-lg font-medium px-4 py-3 rounded-xl transition-all ${activeSection === link.section
+                                        className={`block text-lg font-medium px-4 py-3 rounded-xl transition-all ${currentActiveSection === link.section
                                             ? 'text-[var(--primary)] bg-[var(--primary-soft)]'
                                             : 'text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800'
                                             }`}

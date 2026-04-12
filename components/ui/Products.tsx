@@ -4,29 +4,9 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
+import { HOME_FEATURED_PRODUCTS } from '@/lib/portfolio-assistant-data'
 
 export default function Products() {
-    const products = [
-        {
-            title: "QB AI",
-            category: "AI Financial Platform",
-            description: "Production-grade full-stack AI financial platform built with TypeScript, Next.js, React, Prisma, and PostgreSQL, combining RAG, AI agents, receipt parsing, collaboration, budgets, assets, liabilities, and financial statements.",
-            outcome: "Delivered a modern finance + AI product with real-time workflows, role-based collaboration, and production-ready product engineering.",
-            image: "/qb-image.jpg",
-            link: "https://qb-ai.vercel.app/",
-            tags: ["Next.js", "Prisma", "PostgreSQL", "LangGraph", "Clerk", "Gemini AI"],
-        },
-        {
-            title: "Cash Incentive Solutions",
-            category: "FinTech Automation Platform",
-            description: "AI automation-based fintech platform built for Hoda Vasi Chowdhury & Co to streamline cash incentive workflows with validation, real-time calculations, reporting, and certificate generation.",
-            outcome: "Built and maintained a long-running production system with real business impact, reliability, and continuous improvement.",
-            image: "/images/products/cash-incentive.png",
-            link: "https://cashincentivesolutions.com/",
-            tags: ["Django", "FinTech", "AI Automation", "Business Workflow"],
-        }
-    ]
-
     return (
         <section id="products" className="py-24 bg-gray-50 dark:bg-gray-900/30 relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-20 dark:opacity-30">
@@ -52,9 +32,9 @@ export default function Products() {
                 </div>
 
                 <div className="grid lg:grid-cols-2 gap-8">
-                    {products.map((product, index) => (
+                    {HOME_FEATURED_PRODUCTS.map((product, index) => (
                         <motion.div
-                            key={product.title}
+                            key={product.id}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
